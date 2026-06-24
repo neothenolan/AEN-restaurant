@@ -1,0 +1,2 @@
+import {Check} from "lucide-react"; import {STATUSES} from "../context/OrderContext";
+export default function StatusTracker({status}){const active=STATUSES.indexOf(status);return <div className="status-tracker">{STATUSES.map((item,i)=><div className={`status-step ${i<=active?"done":""} ${i===active?"current":""}`} key={item}><span>{i<active?<Check/>:i+1}</span><div><strong>{item}</strong>{i===active&&<small>Current status</small>}</div></div>)}</div>}
